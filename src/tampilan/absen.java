@@ -171,7 +171,7 @@ private Connection conn = new koneksi().connect();
         koneksi kon = new koneksi();
         net.sf.jasperreports.engine.JasperPrint print =
             net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
-        net.sf.jasperreports.view.JasperViewer.viewReport(print, false);
+        ViewerLaporan.tampilkan(print);
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
     }
