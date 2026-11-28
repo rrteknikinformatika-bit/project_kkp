@@ -1,1 +1,3 @@
 /dist/
+/data/kkp.db-wal
+/data/kkp.db-shm
