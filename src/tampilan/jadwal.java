@@ -343,7 +343,7 @@ private Connection conn = new koneksi().connect();
         );
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
-        jLabel2.setText("Id Jadwal      :");
+        jLabel2.setText("ID Jadwal      :");
 
         javax.swing.GroupLayout panelCardKiriLayout = new javax.swing.GroupLayout(panelCardKiri);
         panelCardKiri.setLayout(panelCardKiriLayout);

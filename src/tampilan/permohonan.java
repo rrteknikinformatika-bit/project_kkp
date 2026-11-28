@@ -323,7 +323,6 @@ public class permohonan extends javax.swing.JInternalFrame {
         bsimpan = new javax.swing.JButton();
         bubah = new javax.swing.JButton();
         breset = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
         bcariid = new javax.swing.JButton();
         jPanel18 = new javax.swing.JPanel();
         txtidpermohonan = new javax.swing.JTextField();
@@ -335,6 +334,7 @@ public class permohonan extends javax.swing.JInternalFrame {
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
         panelCardKanan = new javax.swing.JPanel();
         labhak = new javax.swing.JLabel();
         labvlm = new javax.swing.JLabel();
@@ -396,7 +396,7 @@ public class permohonan extends javax.swing.JInternalFrame {
         jLabel11.setText("Alamat");
 
         jLabel12.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
-        jLabel12.setText("No. Telp");
+        jLabel12.setText("No. Telepon");
 
         bcetak.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
         bcetak.setForeground(new java.awt.Color(255, 255, 255));
@@ -448,9 +448,6 @@ public class permohonan extends javax.swing.JInternalFrame {
                 bresetActionPerformed(evt);
             }
         });
-
-        jLabel4.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
-        jLabel4.setText("Tgl Permohonan");
 
         bcariid.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
         bcariid.setForeground(new java.awt.Color(255, 255, 255));
@@ -505,6 +502,9 @@ public class permohonan extends javax.swing.JInternalFrame {
         jLabel23.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
         jLabel23.setText(":");
 
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
+        jLabel4.setText("Tanggal Permohonan");
+
         javax.swing.GroupLayout panelCardKiriLayout = new javax.swing.GroupLayout(panelCardKiri);
         panelCardKiri.setLayout(panelCardKiriLayout);
         panelCardKiriLayout.setHorizontalGroup(
@@ -515,13 +515,13 @@ public class permohonan extends javax.swing.JInternalFrame {
                     .addGroup(panelCardKiriLayout.createSequentialGroup()
                         .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
-                            .addComponent(jLabel4)
                             .addComponent(jLabel5)
                             .addComponent(jLabel7)
                             .addComponent(jLabel10)
                             .addComponent(jLabel11)
-                            .addComponent(jLabel12))
-                        .addGap(47, 47, 47)
+                            .addComponent(jLabel12)
+                            .addComponent(jLabel4))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel23)
                             .addComponent(jLabel22)
@@ -573,8 +573,8 @@ public class permohonan extends javax.swing.JInternalFrame {
                 .addGap(18, 18, 18)
                 .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel4)
-                        .addComponent(jLabel9))
+                        .addComponent(jLabel9)
+                        .addComponent(jLabel4))
                     .addComponent(tgl, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelCardKiriLayout.createSequentialGroup()
@@ -832,7 +832,7 @@ public class permohonan extends javax.swing.JInternalFrame {
                         .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(panelCardKiri, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
 
         jPanel1Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {panelCardKanan, panelCardKiri});
