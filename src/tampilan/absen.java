@@ -145,17 +145,36 @@ private Connection conn = new koneksi().connect();
         
     }
     
+    private java.awt.Image muatLogo(String path) throws Exception {
+    java.awt.image.BufferedImage asli = javax.imageio.ImageIO.read(getClass().getResource(path));
+    java.awt.image.BufferedImage hasil = new java.awt.image.BufferedImage(
+            asli.getWidth(), asli.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+    java.awt.Graphics2D g = hasil.createGraphics();
+    g.setColor(java.awt.Color.WHITE);
+    g.fillRect(0, 0, asli.getWidth(), asli.getHeight());
+    g.drawImage(asli, 0, 0, null);
+    g.dispose();
+    return hasil;
+    }
+    
     public void cetak() {
-        try{
-            String reportPath = "/report/reportabsenKKP.jasper";
+        try {
+        String reportPath = "/report/reportabsenKKP.jasper";   // sesuaikan per halaman
         java.io.InputStream is = getClass().getResourceAsStream(reportPath);
         java.util.HashMap param = new java.util.HashMap();
+
+        // === TAMBAHKAN 2 BARIS INI ===
+        param.put("LOGO_KANTOR", muatLogo("/source/logo_kantor.png"));
+        param.put("LOGO_KAMPUS", muatLogo("/source/logo_kampus.png"));
+        // =============================
+
         koneksi kon = new koneksi();
-        net.sf.jasperreports.engine.JasperPrint print = net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
+        net.sf.jasperreports.engine.JasperPrint print =
+            net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
         net.sf.jasperreports.view.JasperViewer.viewReport(print, false);
     } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Absen Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
     }
     
     protected void kosong(){

@@ -327,19 +327,41 @@ private DefaultTableModel tabmode;
     }
 }
  
+ private java.awt.Image muatLogo(String path) throws Exception {
+    java.awt.image.BufferedImage asli = javax.imageio.ImageIO.read(getClass().getResource(path));
+    java.awt.image.BufferedImage hasil = new java.awt.image.BufferedImage(
+            asli.getWidth(), asli.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+    java.awt.Graphics2D g = hasil.createGraphics();
+    g.setColor(java.awt.Color.WHITE);
+    g.fillRect(0, 0, asli.getWidth(), asli.getHeight());
+    g.drawImage(asli, 0, 0, null);
+    g.dispose();
+    return hasil;
+    }
+ 
  public void cetak() {
-        try{
-            String reportPath = "/report/reportPenugasanKKP.jasper";;
+        try {
+        // Pastikan ID Penugasan terisi (pilih data dari tabel dulu)
+        if (idpenugasan.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih data penugasan dari tabel dulu sebelum mencetak!");
+            return;
+        }
+
+        String reportPath = "/report/reportPenugasanKKP.jasper";
         java.io.InputStream is = getClass().getResourceAsStream(reportPath);
         java.util.HashMap param = new java.util.HashMap();
-        
-        // Memanggil method connect() dari kelas koneksi
+
+        param.put("idpngsn", idpenugasan.getText().trim());   // <- parameter filter
+        param.put("LOGO_KANTOR", muatLogo("/source/logo_kantor.png"));
+        param.put("LOGO_KAMPUS", muatLogo("/source/logo_kampus.png"));
+
         koneksi kon = new koneksi();
-        net.sf.jasperreports.engine.JasperPrint print = net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
+        net.sf.jasperreports.engine.JasperPrint print =
+            net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
         net.sf.jasperreports.view.JasperViewer.viewReport(print, false);
     } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Absen Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Penugasan Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
     }
     
      /**
