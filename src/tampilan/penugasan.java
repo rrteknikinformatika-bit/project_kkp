@@ -21,9 +21,9 @@ import net.sf.jasperreports.view.JasperViewer;
 public class penugasan extends javax.swing.JInternalFrame {
 private Connection conn = new koneksi().connect();
 private DefaultTableModel tabmode;
+    private com.toedter.calendar.JDateChooser dctglpng;   // Tanggal Penugasan (pengganti Jadwal)
 
     public String idPermohonanTerpilih, namaPemohonTerpilih, noTelpTerpilih, alamatTerpilih, jenisLayananTerpilih, kecamatanTerpilih, kelurahanTerpilih, volumeTerpilih, hakTanahTerpilih;
-    public String idJadwalTerpilih, tglJadwalTerpilih;
     public String idPetugasTerpilih, namaPetugasTerpilih, NIPTerpilih, noKontakTerpilih;
    
 
@@ -39,12 +39,6 @@ private DefaultTableModel tabmode;
         this.labhtanah.setText(hakTanah);
     }
     
-    // Method untuk jembatan data jadwal
-    public void isiDataJadwal(String id, String tgl) {
-        this.labidjdwl.setText(id);
-        this.labtgl.setText(tgl);
-    }
-
     // Method untuk jembatan data petugas
     public void isiDataPetugas(String id, String nama, String nip, String kontak) {
         this.labidptg.setText(id);
@@ -58,6 +52,7 @@ private DefaultTableModel tabmode;
     public penugasan() {
         initComponents();
         polesDesainPenugasan();
+        siapkanTanggalPenugasan();
         
             bsimpan.setContentAreaFilled(false);
             bsimpan.setFocusPainted(false);
@@ -277,18 +272,50 @@ private DefaultTableModel tabmode;
         labkel.setText("");
         labvtanah.setText("");
         labhtanah.setText("");
-        labidjdwl.setText("");
-        labtgl.setText("");
+        if (dctglpng != null) dctglpng.setDate(null);
         labidptg.setText("");
         labpetu.setText("");
         labnip.setText("");
         labkontak.setText("");
         txtcari.setText("");
     }
+    // ===== REVISI: bagian JADWAL diganti TANGGAL PENUGASAN (kalender) =====
+    private void siapkanTanggalPenugasan() {
+        jLabel28.setText("WAKTU");                    // judul bagian (sebelumnya JADWAL)
+        jLabel27.setText("Tanggal Penugasan");        // sebelumnya Tanggal Jadwal
+        // baris "ID Jadwal" + tombol Cari tidak dipakai lagi
+        jLabel26.setVisible(false);
+        jLabel16.setVisible(false);
+        labidjdwl.setVisible(false);
+        popjadwal.setVisible(false);
+
+        dctglpng = new com.toedter.calendar.JDateChooser();
+        dctglpng.setDateFormatString("dd MMM yyyy");
+        dctglpng.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 18));
+        java.awt.Dimension ukuranTgl = new java.awt.Dimension(210, 34);
+        dctglpng.setPreferredSize(ukuranTgl);
+        dctglpng.setMinimumSize(ukuranTgl);
+        dctglpng.setMaximumSize(ukuranTgl);
+        // kalender menggantikan label tanggal pada posisi yang sama
+        ((javax.swing.GroupLayout) labtgl.getParent().getLayout()).replace(labtgl, dctglpng);
+    }
+
+    private String tanggalPenugasanText() {
+        return new SimpleDateFormat("yyyy-MM-dd").format(dctglpng.getDate());
+    }
+
+    private void setTanggalPenugasan(String teks) {
+        try {
+            dctglpng.setDate(new SimpleDateFormat("yyyy-MM-dd").parse(teks));
+        } catch (Exception e) {
+            dctglpng.setDate(null);
+        }
+    }
+
  protected void datatable() {
     Object[] Baris = {
         "ID Penugasan", "ID Permohonan", "Nama Pemohon", "No Telpon", "Alamat","Jenis Layanan",  
-        "Kecamatan", "Kelurahan", "Volume Tanah", "Hak Tanah", "ID Jadwal", "Tanggal", 
+        "Kecamatan", "Kelurahan", "Volume Tanah", "Hak Tanah", "Tgl Penugasan", 
         "ID Petugas", "Nama Petugas", "NIP", "No. Kontak"
     };
     
@@ -312,7 +339,6 @@ private DefaultTableModel tabmode;
                 hasil.getString("kel"),
                 hasil.getString("vlm"),      // Kolom 6      
                 hasil.getString("haktanah"),         // Kolom 8
-                hasil.getString("idjdwl"),         // Kolom 9
                 hasil.getString("tggl"),         // Kolom 10
                 hasil.getString("idptgs"),    // Kolom 11
                 hasil.getString("nmptgs"),      // Kolom 12
@@ -1055,9 +1081,7 @@ private DefaultTableModel tabmode;
     }//GEN-LAST:event_poppemohonActionPerformed
 
     private void popjadwalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popjadwalActionPerformed
-        popup_jadwal popup = new popup_jadwal(null, true);
-        popup.formPenugasan = this;
-        popup.setVisible(true);
+        // fitur Jadwal sudah dihapus (diganti Tanggal Penugasan)
     }//GEN-LAST:event_popjadwalActionPerformed
 
     private void tblpenugasanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblpenugasanMouseClicked
@@ -1074,12 +1098,11 @@ private DefaultTableModel tabmode;
         labkel.setText(model.getValueAt(bar, 7).toString());
         labvtanah.setText(model.getValueAt(bar, 8).toString());
         labhtanah.setText(model.getValueAt(bar, 9).toString());
-        labidjdwl.setText(model.getValueAt(bar, 10).toString());
-        labtgl.setText(model.getValueAt(bar, 11).toString());
-        labidptg.setText(model.getValueAt(bar, 12).toString());
-        labpetu.setText(model.getValueAt(bar, 13).toString());
-        labnip.setText(model.getValueAt(bar, 14).toString());
-        labkontak.setText(model.getValueAt(bar, 15).toString());
+        setTanggalPenugasan(model.getValueAt(bar, 10).toString());
+        labidptg.setText(model.getValueAt(bar, 11).toString());
+        labpetu.setText(model.getValueAt(bar, 12).toString());
+        labnip.setText(model.getValueAt(bar, 13).toString());
+        labkontak.setText(model.getValueAt(bar, 14).toString());
     }//GEN-LAST:event_tblpenugasanMouseClicked
 
     private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
@@ -1114,8 +1137,12 @@ private DefaultTableModel tabmode;
     }//GEN-LAST:event_bhapusActionPerformed
 
     private void bubahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bubahActionPerformed
+        if (dctglpng.getDate() == null) {
+            JOptionPane.showMessageDialog(null, "Pilih tanggal penugasan dulu!");
+            return;
+        }
         try {
-            String sql = "update penugasan set idprmhnn=?, nmpmhn=?, notelp=?, alm=?, jns=?, kec=?, kel=?, vlm=?, haktanah=?, idjdwl=?, tggl=?, idptgs=?, nmptgs=?, nip=?, notlp=? WHERE idpngsn=?";
+            String sql = "update penugasan set idprmhnn=?, nmpmhn=?, notelp=?, alm=?, jns=?, kec=?, kel=?, vlm=?, haktanah=?, tggl=?, idptgs=?, nmptgs=?, nip=?, notlp=? WHERE idpngsn=?";
             PreparedStatement stat = conn.prepareStatement(sql);
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             stat.setString(1, labid.getText());
@@ -1127,13 +1154,12 @@ private DefaultTableModel tabmode;
             stat.setString(7, labkel.getText());
             stat.setString(8, labvtanah.getText());
             stat.setString(9, labhtanah.getText());
-            stat.setString(10,labidjdwl.getText());
-            stat.setString(11,labtgl.getText());
-            stat.setString(12,labidptg.getText());
-            stat.setString(13,labpetu.getText());
-            stat.setString(14,labnip.getText());
-            stat.setString(15,labkontak.getText());
-            stat.setString(16, idpenugasan.getText());
+            stat.setString(10, tanggalPenugasanText());
+            stat.setString(11,labidptg.getText());
+            stat.setString(12,labpetu.getText());
+            stat.setString(13,labnip.getText());
+            stat.setString(14,labkontak.getText());
+            stat.setString(15, idpenugasan.getText());
 
             int result = stat.executeUpdate();
 
@@ -1152,29 +1178,32 @@ private DefaultTableModel tabmode;
     }//GEN-LAST:event_bubahActionPerformed
 
     private void bsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bsimpanActionPerformed
-        String sql = "INSERT INTO penugasan (idpngsn, idprmhnn, nmpmhn, notelp, alm, jns, kec, kel, vlm, haktanah, idjdwl, tggl, idptgs, nmptgs, nip, notlp)"
-        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)";
+        if (dctglpng.getDate() == null) {
+            JOptionPane.showMessageDialog(null, "Pilih tanggal penugasan dulu!");
+            return;
+        }
+        String sql = "INSERT INTO penugasan (idpngsn, idprmhnn, nmpmhn, notelp, alm, jns, kec, kel, vlm, haktanah, tggl, idptgs, nmptgs, nip, notlp)"
+        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try {
             PreparedStatement stat = conn.prepareStatement(sql);
 
             // PETAKKAN KOMPONEN UI SESUAI KOLOM SQL DI ATAS
             stat.setString(1, idpenugasan.getText());  // idpngsn
-            stat.setString(2, labid.getText());       // tggl
-            stat.setString(3, labnama.getText());        // idprmhnn
-            stat.setString(4, labtelp.getText());    // idjdwl
-            stat.setString(5, labalamat.getText());     // idptgs
-            stat.setString(6, labjl.getText());
-            stat.setString(7, labkec.getText());      
-            stat.setString(8, labkel.getText());      // nmpmhn
-            stat.setString(9, labvtanah.getText());      // nmpmhn
-            stat.setString(10, labhtanah.getText());    // alm
-            stat.setString(11, labidjdwl.getText());    // lks
-            stat.setString(12, labtgl.getText());   // vlm
-            stat.setString(13, labidptg.getText());   // haktanah
-            stat.setString(14, labpetu.getText());     // nmptgs
-            stat.setString(15, labnip.getText());      // nip
-            stat.setString(16, labkontak.getText());   // notlp
+            stat.setString(2, labid.getText());       // idprmhnn
+            stat.setString(3, labnama.getText());        // nmpmhn
+            stat.setString(4, labtelp.getText());    // notelp
+            stat.setString(5, labalamat.getText());     // alm
+            stat.setString(6, labjl.getText());        // jns
+            stat.setString(7, labkec.getText());      // kec
+            stat.setString(8, labkel.getText());      // kel
+            stat.setString(9, labvtanah.getText());   // vlm
+            stat.setString(10, labhtanah.getText());  // haktanah
+            stat.setString(11, tanggalPenugasanText());   // tggl (tanggal penugasan)
+            stat.setString(12, labidptg.getText());   // idptgs
+            stat.setString(13, labpetu.getText());     // nmptgs
+            stat.setString(14, labnip.getText());      // nip
+            stat.setString(15, labkontak.getText());   // notlp
 
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "data berhasil disimpan");

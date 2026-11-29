@@ -44,6 +44,27 @@ public class tugas extends javax.swing.JInternalFrame {
         super.paint(g, c);
     }
 });
+        bcetak.setContentAreaFilled(false);
+            bcetak.setFocusPainted(false);
+            bcetak.setBorderPainted(false);
+            bcetak.setOpaque(false);
+            bcetak.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+    @Override
+    public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+        java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+        // Mengaktifkan anti-aliasing supaya pinggiran bulatnya halus tidak patah-patah
+        g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        
+        // Mengambil warna krem secara otomatis dari jPanel5 (panel kiri kamu)
+        g2.setColor(new java.awt.Color(0,51,102));
+        
+        // Menggambar bentuk kapsul oval penuh sesuai ukuran tombol asli
+        g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), c.getHeight(), c.getHeight());
+        
+        g2.dispose();
+        super.paint(g, c);
+    }
+});
             
             bubah.setContentAreaFilled(false);
             bubah.setFocusPainted(false);
@@ -195,6 +216,7 @@ public class tugas extends javax.swing.JInternalFrame {
         bsimpan = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         bubah = new javax.swing.JButton();
+        bcetak = new javax.swing.JButton();
         txtkontak = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
         txtidpetugas = new javax.swing.JTextField();
@@ -272,6 +294,15 @@ public class tugas extends javax.swing.JInternalFrame {
             }
         });
 
+        bcetak.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        bcetak.setForeground(new java.awt.Color(255, 255, 255));
+        bcetak.setText("Cetak");
+        bcetak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bcetakActionPerformed(evt);
+            }
+        });
+
         txtkontak.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         txtkontak.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -336,13 +367,15 @@ public class tugas extends javax.swing.JInternalFrame {
                     .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCardKiriLayout.createSequentialGroup()
-                            .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(59, 59, 59)
-                            .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(59, 59, 59)
-                            .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(59, 59, 59)
-                            .addComponent(breset, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(30, 30, 30)
+                            .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(30, 30, 30)
+                            .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(30, 30, 30)
+                            .addComponent(breset, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(30, 30, 30)
+                            .addComponent(bcetak, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(68, 68, 68))
         );
         panelCardKiriLayout.setVerticalGroup(
@@ -371,7 +404,8 @@ public class tugas extends javax.swing.JInternalFrame {
                     .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(breset, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bcetak, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -566,6 +600,10 @@ public class tugas extends javax.swing.JInternalFrame {
 datatable();
     }//GEN-LAST:event_bubahActionPerformed
 
+    private void bcetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bcetakActionPerformed
+        cetak();
+    }//GEN-LAST:event_bcetakActionPerformed
+
     private void bhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bhapusActionPerformed
         int ok = JOptionPane.showConfirmDialog(null, "hapus data ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
         if (ok == 0) {
@@ -654,6 +692,35 @@ txtkontak.setText(d);
         });
     }
 
+    public void cetak() {
+        try {
+            String reportPath = "/report/reportPetugasKKP.jasper";
+            java.io.InputStream is = getClass().getResourceAsStream(reportPath);
+            java.util.HashMap param = new java.util.HashMap();
+            param.put("LOGO_KANTOR", muatLogo("/source/logo_kantor.png"));
+            param.put("LOGO_KAMPUS", muatLogo("/source/logo_kampus.png"));
+
+            koneksi kon = new koneksi();
+            net.sf.jasperreports.engine.JasperPrint print =
+                net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
+            ViewerLaporan.tampilkan(print);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Petugas Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private java.awt.Image muatLogo(String path) throws Exception {
+        java.awt.image.BufferedImage asli = javax.imageio.ImageIO.read(getClass().getResource(path));
+        java.awt.image.BufferedImage hasil = new java.awt.image.BufferedImage(
+                asli.getWidth(), asli.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+        java.awt.Graphics2D g = hasil.createGraphics();
+        g.setColor(java.awt.Color.WHITE);
+        g.fillRect(0, 0, asli.getWidth(), asli.getHeight());
+        g.drawImage(asli, 0, 0, null);
+        g.dispose();
+        return hasil;
+    }
+
     private void polesDesainPetugas() {
     // 1. Poles 2 Panel Utama (Kartu Warm Sand Melengkung)
     javax.swing.JPanel[] kartu = {panelCardKiri, panelCardKanan};
@@ -676,12 +743,13 @@ txtkontak.setText(d);
 
     // 2. Poles Semua Tombol (Sesuaikan nama variabel tombol kamu di baris bawah ini)
     // Urutan: {Simpan, Ubah, Hapus, Batal/Reset, Cari}
-    javax.swing.JButton[] daftarTombol = {bsimpan, bubah, bhapus, breset, bcari};
+    javax.swing.JButton[] daftarTombol = {bsimpan, bubah, bhapus, breset, bcetak, bcari};
     java.awt.Color[] warnaTombol = {
         new java.awt.Color(30, 58, 95),    // Simpan: Navy Gelap
         new java.awt.Color(59, 130, 246),  // Ubah: Biru Cerah
         new java.awt.Color(220, 38, 38),   // Hapus: Merah Lembut
         new java.awt.Color(100, 116, 139), // Batal/Reset: Abu-abu Slate
+        new java.awt.Color(13, 148, 136),  // Cetak: Teal Modern
         new java.awt.Color(30, 58, 95)     // Cari: Navy Gelap
     };
 
@@ -721,6 +789,10 @@ txtkontak.setText(d);
         } else if (jenisIkon == 3) { // Batal (Silang)
             gIkon.drawLine(4, 4, 12, 12);
             gIkon.drawLine(12, 4, 4, 12);
+        } else if (jenisIkon == 4) { // Cetak (Printer)
+            gIkon.drawRect(4, 2, 8, 3);
+            gIkon.drawRoundRect(2, 5, 12, 6, 2, 2);
+            gIkon.fillRect(4, 9, 8, 5);
         } else { // Cari (Kaca Pembesar)
             gIkon.drawOval(2, 2, 8, 8);
             gIkon.drawLine(9, 9, 13, 13);
@@ -805,6 +877,7 @@ txtkontak.setText(d);
     private javax.swing.JButton breset;
     private javax.swing.JButton bsimpan;
     private javax.swing.JButton bubah;
+    private javax.swing.JButton bcetak;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;

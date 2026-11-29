@@ -86,13 +86,11 @@ public class dashboard_utama extends javax.swing.JFrame {
         sidebarPanelKiri = new javax.swing.JPanel();
         bhome = new javax.swing.JButton();
         bpemohon = new javax.swing.JButton();
-        babsen = new javax.swing.JButton();
         btanah = new javax.swing.JButton();
         badmin = new javax.swing.JButton();
         bhasil = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         bprmhnan = new javax.swing.JButton();
-        bjadwal = new javax.swing.JButton();
         btugas = new javax.swing.JButton();
         bpenugasan = new javax.swing.JButton();
         sidebarPanelAtas = new javax.swing.JPanel();
@@ -153,28 +151,6 @@ public class dashboard_utama extends javax.swing.JFrame {
             }
         });
 
-        babsen.setBackground(new java.awt.Color(0, 51, 102));
-        babsen.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        babsen.setForeground(new java.awt.Color(255, 255, 255));
-        babsen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/source/absen.png"))); // NOI18N
-        babsen.setText("Absen");
-        babsen.setBorderPainted(false);
-        babsen.setContentAreaFilled(false);
-        babsen.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        babsen.setOpaque(true);
-        babsen.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                babsenMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                babsenMouseExited(evt);
-            }
-        });
-        babsen.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                babsenActionPerformed(evt);
-            }
-        });
 
         btanah.setBackground(new java.awt.Color(0, 51, 102));
         btanah.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -282,28 +258,6 @@ public class dashboard_utama extends javax.swing.JFrame {
             }
         });
 
-        bjadwal.setBackground(new java.awt.Color(0, 51, 102));
-        bjadwal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        bjadwal.setForeground(new java.awt.Color(255, 255, 255));
-        bjadwal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/source/jadwal.png"))); // NOI18N
-        bjadwal.setText("Jadwal");
-        bjadwal.setBorderPainted(false);
-        bjadwal.setContentAreaFilled(false);
-        bjadwal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        bjadwal.setOpaque(true);
-        bjadwal.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                bjadwalMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                bjadwalMouseExited(evt);
-            }
-        });
-        bjadwal.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                bjadwalActionPerformed(evt);
-            }
-        });
 
         btugas.setBackground(new java.awt.Color(0, 51, 102));
         btugas.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -360,13 +314,11 @@ public class dashboard_utama extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(sidebarPanelKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(badmin)
-                    .addComponent(babsen)
                     .addComponent(bpemohon)
                     .addComponent(btanah)
                     .addComponent(bhasil)
                     .addComponent(bhome)
                     .addComponent(bprmhnan)
-                    .addComponent(bjadwal)
                     .addComponent(bpenugasan)
                     .addComponent(btugas))
                 .addContainerGap(31, Short.MAX_VALUE))
@@ -379,15 +331,11 @@ public class dashboard_utama extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(badmin)
                 .addGap(18, 18, 18)
-                .addComponent(babsen)
-                .addGap(18, 18, 18)
                 .addComponent(bpemohon)
                 .addGap(18, 18, 18)
                 .addComponent(btanah)
                 .addGap(20, 20, 20)
                 .addComponent(bprmhnan)
-                .addGap(18, 18, 18)
-                .addComponent(bjadwal)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btugas)
                 .addGap(20, 20, 20)
@@ -497,10 +445,6 @@ public class dashboard_utama extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void babsenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_babsenActionPerformed
-     bukaForm(new absen());
-    }//GEN-LAST:event_babsenActionPerformed
-
     private void bhomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bhomeActionPerformed
     bukaForm(new halaman_utama());
     }//GEN-LAST:event_bhomeActionPerformed
@@ -536,10 +480,6 @@ public class dashboard_utama extends javax.swing.JFrame {
     bukaForm(new pemohon());
     }//GEN-LAST:event_bpemohonActionPerformed
 
-    private void bjadwalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bjadwalActionPerformed
-    bukaForm(new jadwal());
-    }//GEN-LAST:event_bjadwalActionPerformed
-
     private void btugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btugasActionPerformed
     bukaForm(new tugas());
     }//GEN-LAST:event_btugasActionPerformed
@@ -572,14 +512,6 @@ public class dashboard_utama extends javax.swing.JFrame {
         btugas.setBackground(new Color(0,51,102));
     }//GEN-LAST:event_btugasMouseExited
 
-    private void bjadwalMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bjadwalMouseEntered
-        bjadwal.setBackground(new Color(0, 80, 157));
-    }//GEN-LAST:event_bjadwalMouseEntered
-
-    private void bjadwalMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bjadwalMouseExited
-        bjadwal.setBackground(new Color(0,51,102));
-    }//GEN-LAST:event_bjadwalMouseExited
-
     private void btanahMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btanahMouseEntered
        btanah.setBackground(new Color(0, 80, 157));
     }//GEN-LAST:event_btanahMouseEntered
@@ -611,14 +543,6 @@ public class dashboard_utama extends javax.swing.JFrame {
     private void bhomeMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bhomeMouseExited
         bhome.setBackground(new Color(0,51,102));
     }//GEN-LAST:event_bhomeMouseExited
-
-    private void babsenMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_babsenMouseEntered
-        babsen.setBackground(new Color(0, 80, 157));
-    }//GEN-LAST:event_babsenMouseEntered
-
-    private void babsenMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_babsenMouseExited
-        babsen.setBackground(new Color(0,51,102));
-    }//GEN-LAST:event_babsenMouseExited
 
     private void badminMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_badminMouseEntered
          badmin.setBackground(new Color(0, 80, 157));
@@ -666,11 +590,9 @@ public class dashboard_utama extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton babsen;
     private javax.swing.JButton badmin;
     private javax.swing.JButton bhasil;
     private javax.swing.JButton bhome;
-    private javax.swing.JButton bjadwal;
     private javax.swing.JButton bkeluar;
     private javax.swing.JButton bpemohon;
     private javax.swing.JButton bpenugasan;

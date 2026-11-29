@@ -43,6 +43,27 @@ public class pemohon extends javax.swing.JInternalFrame {
         super.paint(g, c);
     }
 });
+            bcetak.setContentAreaFilled(false);
+            bcetak.setFocusPainted(false);
+            bcetak.setBorderPainted(false);
+            bcetak.setOpaque(false);
+            bcetak.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+    @Override
+    public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+        java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+        // Mengaktifkan anti-aliasing supaya pinggiran bulatnya halus tidak patah-patah
+        g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        
+        // Mengambil warna krem secara otomatis dari jPanel5 (panel kiri kamu)
+        g2.setColor(new java.awt.Color(0,51,102));
+        
+        // Menggambar bentuk kapsul oval penuh sesuai ukuran tombol asli
+        g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), c.getHeight(), c.getHeight());
+        
+        g2.dispose();
+        super.paint(g, c);
+    }
+});
             
             bubah.setContentAreaFilled(false);
             bubah.setFocusPainted(false);
@@ -193,6 +214,7 @@ public class pemohon extends javax.swing.JInternalFrame {
         txtalamat = new javax.swing.JTextArea();
         txtnama = new javax.swing.JTextField();
         bubah = new javax.swing.JButton();
+        bcetak = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         bsimpan = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
@@ -243,6 +265,15 @@ public class pemohon extends javax.swing.JInternalFrame {
         bubah.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 bubahActionPerformed(evt);
+            }
+        });
+
+        bcetak.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        bcetak.setForeground(new java.awt.Color(255, 255, 255));
+        bcetak.setText("Cetak");
+        bcetak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bcetakActionPerformed(evt);
             }
         });
 
@@ -375,13 +406,15 @@ public class pemohon extends javax.swing.JInternalFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCardKiriLayout.createSequentialGroup()
                         .addGroup(panelCardKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCardKiriLayout.createSequentialGroup()
-                                .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(bbatal, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(bbatal, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(27, 27, 27)
-                                .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addComponent(bcetak, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
@@ -428,7 +461,8 @@ public class pemohon extends javax.swing.JInternalFrame {
                     .addComponent(bhapus, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bbatal, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bsimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bubah, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bcetak, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -635,6 +669,10 @@ public class pemohon extends javax.swing.JInternalFrame {
     datatable();// TODO add your handling code here:
     }//GEN-LAST:event_bubahActionPerformed
 
+    private void bcetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bcetakActionPerformed
+        cetak();
+    }//GEN-LAST:event_bcetakActionPerformed
+
     private void bhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bhapusActionPerformed
       int ok = JOptionPane.showConfirmDialog(null, "hapus", "konfirmasi dialog", JOptionPane.YES_NO_OPTION);
     if (ok == 0) {
@@ -716,6 +754,35 @@ txttlpn.setText (e);// TODO add your handling code here:
         });
     }
     
+    public void cetak() {
+        try {
+            String reportPath = "/report/reportPemohonKKP.jasper";
+            java.io.InputStream is = getClass().getResourceAsStream(reportPath);
+            java.util.HashMap param = new java.util.HashMap();
+            param.put("LOGO_KANTOR", muatLogo("/source/logo_kantor.png"));
+            param.put("LOGO_KAMPUS", muatLogo("/source/logo_kampus.png"));
+
+            koneksi kon = new koneksi();
+            net.sf.jasperreports.engine.JasperPrint print =
+                net.sf.jasperreports.engine.JasperFillManager.fillReport(is, param, kon.connect());
+            ViewerLaporan.tampilkan(print);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Cetak Laporan Pemohon Gagal: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private java.awt.Image muatLogo(String path) throws Exception {
+        java.awt.image.BufferedImage asli = javax.imageio.ImageIO.read(getClass().getResource(path));
+        java.awt.image.BufferedImage hasil = new java.awt.image.BufferedImage(
+                asli.getWidth(), asli.getHeight(), java.awt.image.BufferedImage.TYPE_INT_RGB);
+        java.awt.Graphics2D g = hasil.createGraphics();
+        g.setColor(java.awt.Color.WHITE);
+        g.fillRect(0, 0, asli.getWidth(), asli.getHeight());
+        g.drawImage(asli, 0, 0, null);
+        g.dispose();
+        return hasil;
+    }
+
     private void polesDesainPemohon() {
     // 1. Poles 2 Panel Utama (Kartu Warm Sand Melengkung)
     javax.swing.JPanel[] kartu = {panelCardKiri, panelCardKanan};
@@ -738,12 +805,13 @@ txttlpn.setText (e);// TODO add your handling code here:
 
     // 2. Poles Semua Tombol (Sesuaikan nama variabel tombol kamu di baris bawah ini)
     // Urutan: {Simpan, Ubah, Hapus, Batal, Cari}
-    javax.swing.JButton[] daftarTombol = {bsimpan, bubah, bhapus, bbatal, bcari};
+    javax.swing.JButton[] daftarTombol = {bsimpan, bubah, bhapus, bbatal, bcetak, bcari};
     java.awt.Color[] warnaTombol = {
         new java.awt.Color(30, 58, 95),    // Simpan: Navy Gelap
         new java.awt.Color(59, 130, 246),  // Ubah: Biru Cerah
         new java.awt.Color(220, 38, 38),   // Hapus: Merah Lembut
         new java.awt.Color(100, 116, 139), // Batal: Abu-abu Slate
+        new java.awt.Color(13, 148, 136),  // Cetak: Teal Modern
         new java.awt.Color(30, 58, 95)     // Cari: Navy Gelap
     };
 
@@ -783,6 +851,10 @@ txttlpn.setText (e);// TODO add your handling code here:
         } else if (jenisIkon == 3) { // Batal (Silang)
             gIkon.drawLine(4, 4, 12, 12);
             gIkon.drawLine(12, 4, 4, 12);
+        } else if (jenisIkon == 4) { // Cetak (Printer)
+            gIkon.drawRect(4, 2, 8, 3);
+            gIkon.drawRoundRect(2, 5, 12, 6, 2, 2);
+            gIkon.fillRect(4, 9, 8, 5);
         } else { // Cari (Kaca Pembesar)
             gIkon.drawOval(2, 2, 8, 8);
             gIkon.drawLine(9, 9, 13, 13);
@@ -871,6 +943,7 @@ txttlpn.setText (e);// TODO add your handling code here:
     private javax.swing.JButton bhapus;
     private javax.swing.JButton bsimpan;
     private javax.swing.JButton bubah;
+    private javax.swing.JButton bcetak;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;

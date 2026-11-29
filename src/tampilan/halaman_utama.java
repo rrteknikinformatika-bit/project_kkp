@@ -260,7 +260,7 @@ private void tampilkanAkunLogin() {
 
         jLabel13.setFont(new java.awt.Font("Serif", 0, 20)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel13.setText("jadwal dan tanah secara terintegrasi.");
+        jLabel13.setText("hasil ukur dan tanah secara terintegrasi.");
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/source/logo bpn warna.png"))); // NOI18N
 
@@ -375,7 +375,7 @@ private void tampilkanAkunLogin() {
         );
 
         jlabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jlabel3.setText("Jadwal Hari Ini");
+        jlabel3.setText("Total Penugasan");
 
         lblJadwalHariIni.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblJadwalHariIni.setText("0");
@@ -756,7 +756,7 @@ private void tampilkanAkunLogin() {
     private void aturKartuStatistik() {
     javax.swing.JPanel[] daftarKartu = {stat1, stat2, stat3, stat4};
     javax.swing.JLabel[] daftarIkon = {lblIcon1, lblIcon2, lblIcon3, lblIcon4};
-    String[] daftarJudul = {"Total Pemohon", "Berkas Diproses", "Jadwal Hari Ini", "Petugas Aktif"};
+    String[] daftarJudul = {"Total Pemohon", "Berkas Diproses", "Total Penugasan", "Petugas Aktif"};
     javax.swing.JLabel[] daftarAngka = {lblTotalPemohon, lblBerkasDiproses, lblJadwalHariIni, lblPetugasAktif};
 
     for (int i = 0; i < daftarKartu.length; i++) {
@@ -843,7 +843,7 @@ private void pasangIkonStatistik() {
             g2.fillRect(16, 24, 18, 3);
             g2.fillRect(16, 31, 11, 3);
         } else if (jenis == 3) {
-            // Ikon Jadwal Hari Ini (kalender indigo)
+            // Ikon Total Penugasan (kalender indigo)
             g2.setColor(new java.awt.Color(99, 102, 241));
             g2.fillRoundRect(8, 10, 34, 32, 8, 8);
             g2.setColor(java.awt.Color.WHITE);
@@ -900,8 +900,8 @@ private void muatAngkaDariDatabase() {
             if (rs.next()) lblBerkasDiproses.setText(formatAngka.format(rs.getInt(1)));
         } catch (Exception e) { /* Sesuaikan nama tabel jika berbeda */ }
 
-        // 3. Jadwal Hari Ini (dari tabel jadwal)
-        try (java.sql.ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM jadwal")) {
+        // 3. Total Penugasan (dari tabel penugasan)
+        try (java.sql.ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM penugasan")) {
             if (rs.next()) lblJadwalHariIni.setText(formatAngka.format(rs.getInt(1)));
         } catch (Exception e) { /* Sesuaikan nama tabel jika berbeda */ }
 
@@ -920,19 +920,19 @@ private void aturKartuFitur() {
     String[] daftarJudul = {
         "Pengelolaan Pemohon",
         "Pengelolaan Permohonan",
-        "Jadwal Pengukuran",
+        "Data Tanah",
         "Data Petugas Ukur",
         "Penugasan Lapangan",
-        "Absensi & Hasil Ukur",
+        "Hasil Ukur",
         "Pengelolaan Admin"
     };
     String[] daftarDeskripsi = {
         "Kelola data pemohon dan verifikasi berkas.",
         "Pantau status permohonan pengukuran tanah.",
-        "Atur jadwal survei dan pengukuran lapangan.",
+        "Kelola data tanah, kecamatan, dan hak tanah.",
         "Kelola data petugas ukur dan status aktif.",
         "Distribusi surat tugas tim pengukuran.",
-        "Rekap absensi petugas dan hasil ukur.",
+        "Rekap hasil pengukuran dan progres pekerjaan.",
         "Manajemen akun dan hak akses admin."
     };
 
@@ -1031,7 +1031,7 @@ private javax.swing.ImageIcon buatIkonFitur(int jenis) {
         g2.fillRect(14, 21, 16, 2);
         g2.fillRect(14, 28, 11, 2);
     } else if (jenis == 3) {
-        // Jadwal (kalender indigo)
+        // Data Tanah (ikon indigo)
         g2.setColor(new java.awt.Color(99, 102, 241));
         g2.fillRoundRect(7, 8, 30, 28, 7, 7);
         g2.setColor(java.awt.Color.WHITE);
@@ -1064,7 +1064,7 @@ private javax.swing.ImageIcon buatIkonFitur(int jenis) {
         g2.drawLine(15, 23, 19, 27);
         g2.drawLine(19, 27, 29, 18);
     } else if (jenis == 6) {
-        // Absensi & Hasil Ukur (lingkaran centang emerald)
+        // Hasil Ukur (lingkaran centang emerald)
         g2.setColor(new java.awt.Color(16, 185, 129));
         g2.fillOval(7, 7, 30, 30);
         g2.setColor(java.awt.Color.WHITE);

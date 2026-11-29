@@ -516,7 +516,7 @@ private Connection conn = new koneksi().connect();
         jLabel185.setText("Hasil Ukur");
 
         jLabel189.setFont(new java.awt.Font("Times New Roman", 1, 24)); // NOI18N
-        jLabel189.setText("Progres");
+        jLabel189.setText("Status");
 
         poppenugasan.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         poppenugasan.setForeground(new java.awt.Color(255, 255, 255));

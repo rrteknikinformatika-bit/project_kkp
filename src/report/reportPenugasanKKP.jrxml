@@ -17,12 +17,11 @@
      penugasan.kec AS penugasan_kec,
      penugasan.kel AS penugasan_kel,
      penugasan.vlm AS penugasan_vlm,
-     jadwal.tggl AS jadwal_tggl,
+     penugasan.tggl AS penugasan_tggl,
      tugas.nmptgs AS tugas_nmptgs,
      tugas.nip AS tugas_nip
 FROM
-     penugasan INNER JOIN jadwal ON penugasan.idjdwl = jadwal.idjdwl
-     INNER JOIN tugas ON penugasan.idptgs = tugas.idptgs
+     penugasan INNER JOIN tugas ON penugasan.idptgs = tugas.idptgs
 WHERE
      penugasan.idpngsn = $P{idpngsn}]]>
 	</queryString>
@@ -31,7 +30,7 @@ WHERE
 	<field name="penugasan_kec" class="java.lang.String"/>
 	<field name="penugasan_kel" class="java.lang.String"/>
 	<field name="penugasan_vlm" class="java.lang.String"/>
-	<field name="jadwal_tggl" class="java.sql.Date"/>
+	<field name="penugasan_tggl" class="java.sql.Date"/>
 	<field name="tugas_nmptgs" class="java.lang.String"/>
 	<field name="tugas_nip" class="java.lang.String"/>
 	<background>
@@ -280,7 +279,7 @@ KANTOR PERTANAHAN KOTA ADMINISTRASI JAKARTA TIMUR]]></text>
 				<textElement textAlignment="Left">
 					<font size="11" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": " + new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id","ID")).format($F{jadwal_tggl})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": " + ($F{penugasan_tggl} ? new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id","ID")).format($F{penugasan_tggl}) : "-")]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="334" width="20" height="16" uuid="2ceb7c44-e3f9-4c69-9212-b7855ed2044f"/>
@@ -308,16 +307,14 @@ KANTOR PERTANAHAN KOTA ADMINISTRASI JAKARTA TIMUR]]></text>
 				<textElement textAlignment="Center">
 					<font size="11" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Jakarta, " + new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.util.Date())]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Jakarta, " + new java.text.SimpleDateFormat("EEEE dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.util.Date())]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" x="290" y="442" width="265" height="52" uuid="2a81b9e4-0846-4511-8922-df710cad8076"/>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="false" isUnderline="false"/>
 				</textElement>
-				<text><![CDATA[Atas Nama Kepala Kantor Pertanahan
-Kantor Pertanahan Kota Administrasi Jakarta Timur
-Kepala Seksi Survei dan Pemetaan]]></text>
+				<text><![CDATA[Kepala Seksi Survei dan Pemetaan]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" x="290" y="554" width="265" height="16" uuid="ed939127-c80c-457d-a9ee-6b81db373122"/>
